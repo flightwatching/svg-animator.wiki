@@ -16,9 +16,8 @@ Include angular2-grid
 ===
 * copy the 4 folders in angular2-grid/src/ (componentes, directives, interfaces and modules) + main.ts NgGrid.css. Paste them in svg-animator/src/app/angular2-grid.
 * add these 2 lines to your module file : 
-`import { NgGridModule } from './angular2-grid/modules/NgGrid.module';`
-
-`imports: [... , NgGridModule, ...]`
+    1. `import { NgGridModule } from './angular2-grid/modules/NgGrid.module';`
+    2. `imports: [... , NgGridModule, ...]`
 
 * add this to your template : 
 `<div [ngGrid]="{'resizeable': false, 'margins': [5, 10]}">
@@ -31,9 +30,13 @@ Include angular2-grid
 * add this to your component.ts : 
 
 `import { Component } from '@angular/core';
+
 import { NgGrid } from './angular2-grid/directives/NgGrid';
+
 import { NgGridItem } from './angular2-grid/directives/NgGridItem';
+
 import { NgGridConfig, NgGridItemConfig, NgGridItemEvent } from "./angular2-grid/interfaces/INgGrid";
+
 interface Box {
 	id: number;
 	config: NgGridItemConfig;
