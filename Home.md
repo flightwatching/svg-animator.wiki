@@ -21,16 +21,19 @@ HERE IS THE COMMIT TO SEE EXACTLY THE FILE CHANGED :
     2. `imports: [... , NgGridModule, ...]`
 
 * add this to your template : 
-`<div [ngGrid]="{'resizeable': false, 'margins': [5, 10]}">
+```typescript
+<div [ngGrid]="{'resizeable': false, 'margins': [5, 10]}">
     <div *ngFor="let box of boxes" [(ngGridItem)]="box.config">
         <div class="handle title">{{box.title}}</div>
         <p>{{box.text}}</p>
     </div>
-</div>`
+</div>
+```
 
-* add this to your component.ts : 
+* modify your component.ts to look like this : 
 
-`import { Component } from '@angular/core';
+```typescript
+import { Component } from '@angular/core';
 
 import { NgGrid } from './angular2-grid/directives/NgGrid';
 
@@ -84,7 +87,7 @@ export class AppComponent {
 		return { 'dragHandle': '.handle', 'col': 1, 'row': 1, 'sizex': 1, 'sizey': 1 };
 	}
 }
-`
+```
 
 
 Test
