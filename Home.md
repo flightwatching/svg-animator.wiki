@@ -14,6 +14,7 @@ Project bootstrap history
 
 Include angular2-grid 
 ===
+HERE IS THE COMMIT TO SEE EXACTLY THE FILE CHANGED : 
 * copy the 4 folders in angular2-grid/src/ (componentes, directives, interfaces and modules) + main.ts NgGrid.css. Paste them in svg-animator/src/app/angular2-grid.
 * add these 2 lines to your module file : 
     1. `import { NgGridModule } from './angular2-grid/modules/NgGrid.module';`
