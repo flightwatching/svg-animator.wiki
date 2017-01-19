@@ -10,6 +10,78 @@ Project bootstrap history
 * set travis conf file
 * add D3 dependency : https://www.npmjs.com/package/d3
 * test conf : change karma istanbul to karma coverall
+* include gridster angular2-grid (https://github.com/BTMorton/angular2-grid)
+
+Include angular2-grid 
+===
+* copy the 4 folders in angular2-grid/src/ (componentes, directives, interfaces and modules) + main.ts NgGrid.css. Paste them in svg-animator/src/app/angular2-grid.
+* add these 2 lines to your module file : 
+`import { NgGridModule } from './angular2-grid/modules/NgGrid.module';`
+`imports: [... , NgGridModule, ...]`
+* add this to your template : 
+`<div [ngGrid]="{'resizeable': false, 'margins': [5, 10]}">
+    <div *ngFor="let box of boxes" [(ngGridItem)]="box.config">
+        <div class="handle title">{{box.title}}</div>
+        <p>{{box.text}}</p>
+    </div>
+</div>`
+* add this to your component.ts : 
+`import { Component } from '@angular/core';
+import { NgGrid } from './angular2-grid/directives/NgGrid';
+import { NgGridItem } from './angular2-grid/directives/NgGridItem';
+import { NgGridConfig, NgGridItemConfig, NgGridItemEvent } from "./angular2-grid/interfaces/INgGrid";
+
+interface Box {
+	id: number;
+	config: NgGridItemConfig;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css', './angular2-grid/NgGrid.css']
+})
+export class AppComponent {
+	private boxes: Array<Box> = [];
+
+  title = 'app works!';
+  private gridConfig: NgGridConfig = <NgGridConfig>{
+		'margins': [5],
+		'draggable': true,
+		'resizable': true,
+		'max_cols': 0,
+		'max_rows': 0,
+		'visible_cols': 0,
+		'visible_rows': 0,
+		'min_cols': 1,
+		'min_rows': 1,
+		'col_width': 2,
+		'row_height': 2,
+		'cascade': 'up',
+		'min_width': 50,
+		'min_height': 50,
+		'fix_to_grid': false,
+		'auto_style': true,
+		'auto_resize': false,
+		'maintain_ratio': false,
+		'prefer_new': false,
+		'zoom_on_drag': false,
+		'limit_to_screen': true
+	};
+
+	constructor() {
+		for (var i = 0; i < 4; i++) {
+			const conf = this._generateDefaultItemConfig();
+			conf.payload = 1 + i;
+			this.boxes[i] = { id: i + 1, config: conf };
+		}
+	}
+
+	private _generateDefaultItemConfig(): NgGridItemConfig {
+		return { 'dragHandle': '.handle', 'col': 1, 'row': 1, 'sizex': 1, 'sizey': 1 };
+	}
+}
+`
 
 
 Test
