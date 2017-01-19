@@ -17,7 +17,9 @@ Include angular2-grid
 * copy the 4 folders in angular2-grid/src/ (componentes, directives, interfaces and modules) + main.ts NgGrid.css. Paste them in svg-animator/src/app/angular2-grid.
 * add these 2 lines to your module file : 
 `import { NgGridModule } from './angular2-grid/modules/NgGrid.module';`
+
 `imports: [... , NgGridModule, ...]`
+
 * add this to your template : 
 `<div [ngGrid]="{'resizeable': false, 'margins': [5, 10]}">
     <div *ngFor="let box of boxes" [(ngGridItem)]="box.config">
@@ -25,25 +27,24 @@ Include angular2-grid
         <p>{{box.text}}</p>
     </div>
 </div>`
+
 * add this to your component.ts : 
+
 `import { Component } from '@angular/core';
 import { NgGrid } from './angular2-grid/directives/NgGrid';
 import { NgGridItem } from './angular2-grid/directives/NgGridItem';
 import { NgGridConfig, NgGridItemConfig, NgGridItemEvent } from "./angular2-grid/interfaces/INgGrid";
-
 interface Box {
 	id: number;
 	config: NgGridItemConfig;
 }
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css', './angular2-grid/NgGrid.css']
 })
 export class AppComponent {
-	private boxes: Array<Box> = [];
-
+   private boxes: Array<Box> = [];
   title = 'app works!';
   private gridConfig: NgGridConfig = <NgGridConfig>{
 		'margins': [5],
@@ -68,7 +69,6 @@ export class AppComponent {
 		'zoom_on_drag': false,
 		'limit_to_screen': true
 	};
-
 	constructor() {
 		for (var i = 0; i < 4; i++) {
 			const conf = this._generateDefaultItemConfig();
@@ -76,7 +76,6 @@ export class AppComponent {
 			this.boxes[i] = { id: i + 1, config: conf };
 		}
 	}
-
 	private _generateDefaultItemConfig(): NgGridItemConfig {
 		return { 'dragHandle': '.handle', 'col': 1, 'row': 1, 'sizex': 1, 'sizey': 1 };
 	}
