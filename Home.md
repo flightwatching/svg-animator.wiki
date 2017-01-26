@@ -11,6 +11,7 @@ Project bootstrap history
 * add D3 dependency : https://www.npmjs.com/package/d3
 * test conf : change karma istanbul to karma coverall
 * include gridster angular2-grid (https://github.com/BTMorton/angular2-grid)
+* add angular material
 
 Include angular2-grid 
 ===
