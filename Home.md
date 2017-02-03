@@ -18,7 +18,16 @@ Project bootstrap history
 * include gridster angular2-grid (https://github.com/BTMorton/angular2-grid)
 * add angular material
 
-Include angular2-grid 
+
+
+Test
+====
+* Karma (test unitaire)
+* Protactor (test de validation / end-to-end)
+
+
+
+Include angular2-grid [not needed anymore]
 ===
 HERE IS THE COMMIT TO SEE EXACTLY THE FILE CHANGED : 
 * copy the 4 folders in angular2-grid/src/ (componentes, directives, interfaces and modules) + main.ts NgGrid.css. Paste them in svg-animator/src/app/angular2-grid.
@@ -95,8 +104,10 @@ export class AppComponent {
 }
 ```
 
+After BTMorton fix, it's much more simple : 
+npm install --save angular2-grid
 
-Test
-====
-* Karma (test unitaire)
-* Protactor (test de validation / end-to-end)
+In app.module.ts : `import { NgGridModule } from 'angular2-grid';` and `imports: [
+    NgGridModule]`
+
+In app.component.ts : `import { NgGridConfig, NgGridItemConfig } from "angular2-grid";`
