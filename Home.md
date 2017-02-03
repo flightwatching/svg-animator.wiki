@@ -1,3 +1,8 @@
+TO DO tech
+====
+* set a service for SVG (which are stocked in the server)
+* set a service for config (which are stocked in the server)
+
 Bootstrap the project : 
 * angular
 * angular cli
