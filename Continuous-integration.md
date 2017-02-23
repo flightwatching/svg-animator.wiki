@@ -1,6 +1,4 @@
-# Continuous integration
-
-## Tools that we use in our CI
+# Tools that we use in our CI
 
 ###[Travis CI](https://travis-ci.org/)
 Run our builds after every commit/push to the `master`, `develop`, `release` branch.
