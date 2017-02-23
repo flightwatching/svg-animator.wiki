@@ -19,7 +19,7 @@ Greenkeeper observe all of the dependecies we depend on. When they get updated, 
 Greenkeeper help us to keep the dependencies up to date.
 
 
-## Workflow
+# Workflow
 Just merge a feature branch or push a commit to `master`, `develop`, `release` branchs.
 That'll automatically run the travis build. You can know the status of your build with : 
 * Travis Badge on the README
