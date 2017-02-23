@@ -26,4 +26,8 @@ That'll automatically run the travis build. You can know the status of your buil
 * On the Travis CI
 * With a email notification send by Travis 
 
+# Links
 
+* [Coverage on corveralls](https://coveralls.io/github/flightwatching/svg-animator)
+
+* [Travis builds history](https://travis-ci.org/flightwatching/svg-animator)
